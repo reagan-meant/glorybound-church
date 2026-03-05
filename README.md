@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SDA Church Management System
 
-## Getting Started
+A modular, modern, and secure church management system built with **Next.js 15**, **TypeScript**, **Prisma ORM**, and **SQLite**. Designed to streamline church operations across various departments with a focus on ease of use and visual excellence.
 
-First, run the development server:
+## 🚀 Features Implemented
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### 1. Clerk's Office Module
+- **Member Registry**: Comprehensive list of church members with status tracking (Active, Inactive, Transferred, etc.).
+- **Dynamic Member Entry**: Interactive dialog-based form to add new members with real-time database persistence.
+- **Search & Filter UI**: Ready-to-use interface for navigating large member databases.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Core Infrastructure
+- **Role-Based Access Control (RBAC)**: Secure permission system that controls menu visibility and feature access (Admin, Clerk, Member).
+- **Dynamic Dashboard**: Real-time statistics summaries fetched directly from the database.
+- **Server Actions**: Secure, server-side data mutations using Next.js Server Actions with automatic cache revalidation.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Premium UI/UX
+- **Modern Design**: Dark midnight theme with glassmorphic effects and high-contrast typography.
+- **Responsive Layout**: Optimized for both desktop and mobile usage.
+- **Micro-animations**: Smooth transitions and interactive elements for a premium feel.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠️ Technology Stack
+- **Framework**: Next.js 15 (App Router)
+- **Database**: SQLite (via Prisma ORM)
+- **Styling**: Tailwind CSS v4
+- **Components**: Radix UI
+- **Icons**: Lucide React
 
-## Learn More
+## 🚥 Getting Started
 
-To learn more about Next.js, take a look at the following resources:
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Installation
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Initialize the database:
+   ```bash
+   npx prisma migrate dev
+   ```
+4. Seed the database with sample data:
+   ```bash
+   npx tsx prisma/seed.ts
+   ```
+5. Run the development server:
+   ```bash
+   npm run dev
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+**Status**: ✅ Active Development
+**Last Updated**: March 2026

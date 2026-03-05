@@ -1,0 +1,105 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String   // ADMIN, CLERK, MEMBER
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Member {
+  id                  String              @id @default(cuid())
+  firstName           String
+  lastName            String
+  email               String?
+  phone               String?
+  address             String?
+  maritalStatus       String              @default("SINGLE") // SINGLE, MARRIED, WIDOWED, DIVORCED
+  status              String              // ACTIVE, INACTIVE, etc.
+  joinedDate          DateTime
+  baptismDate         DateTime?
+  professionOfFaith   Boolean             @default(false)
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+  avatarUrl           String?
+  departmentMembers   DepartmentMember[]
+  fsgId               String?
+  fsg                 FamilySupportGroup? @relation("FSGMembers", fields: [fsgId], references: [id], onDelete: SetNull)
+  ledFSG              FamilySupportGroup? @relation("FSGLeader")
+}
+
+model Department {
+  id          String             @id @default(cuid())
+  name        String
+  description String?
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  terms       DepartmentTerm[]
+}
+
+model DepartmentTerm {
+  id           String             @id @default(cuid())
+  departmentId String
+  name         String             // e.g., "2024", "2024-2025", "Jan 2024 - Dec 2025"
+  year         Int?               // Optional year for quick filtering (e.g., 2024)
+  startDate    DateTime?          // Optional custom start date
+  endDate      DateTime?          // Optional custom end date
+  isCurrent    Boolean            @default(false)
+  department   Department         @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  members      DepartmentMember[]
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+
+  @@unique([departmentId, name])
+}
+
+model DepartmentMember {
+  id           String          @id @default(cuid())
+  termId       String
+  memberId     String
+  role         String          // HEAD, ASSISTANT, MEMBER
+  term         DepartmentTerm  @relation(fields: [termId], references: [id], onDelete: Cascade)
+  member       Member          @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  @@unique([termId, memberId])
+}
+
+model Event {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  eventDate   DateTime
+  startTime   String
+  endTime     String?
+  location    String?
+  eventType   String   // SERVICE, MEETING, FELLOWSHIP, WORKSHOP, EVANGELISM, OTHER
+  status      String   @default("SCHEDULED") // SCHEDULED, CANCELLED, COMPLETED
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model FamilySupportGroup {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  leaderId    String?  @unique
+  leader      Member?  @relation("FSGLeader", fields: [leaderId], references: [id], onDelete: SetNull)
+  members     Member[] @relation("FSGMembers")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
