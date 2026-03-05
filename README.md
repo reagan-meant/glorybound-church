@@ -1,4 +1,4 @@
-# SDA Church Management System
+# Church Management System
 
 A modular, modern, and secure church management system built with **Next.js 15**, **TypeScript**, **Prisma ORM**, and **SQLite**. Designed to streamline church operations across various departments with a focus on ease of use and visual excellence.
 
